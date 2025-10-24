@@ -1,0 +1,251 @@
+/* ---------- Theme Colors ---------- */
+:root {
+  --violet: #7f00ff;
+  --violet-light: #9b59b6;
+  --dark: #0d0d0d;
+  --white: #fff;
+  --gray: #f4f4f4;
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--dark);
+  padding: 15px 40px;
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+}
+.logo span {
+  color: var(--violet);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--violet);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--violet), var(--violet-light));
+  color: var(--white);
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.hero-content h1:hover {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.hero-content p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  background-color: var(--white);
+  color: var(--violet);
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--dark);
+  color: var(--white);
+}
+
+/* ---------- Services ---------- */
+.services {
+  text-align: center;
+  background: var(--gray);
+  padding: 70px 20px;
+}
+
+.services h2 {
+  color: var(--violet);
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.service-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.service-box {
+  background: var(--white);
+  width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(127, 0, 255, 0.3);
+}
+
+.service-box h3 {
+  color: var(--violet);
+  margin-bottom: 10px;
+}
+
+/* ---------- Portfolio ---------- */
+.portfolio {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.portfolio h2 {
+  color: var(--violet);
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.portfolio-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.portfolio-item {
+  width: 280px;
+  height: 180px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--violet), var(--violet-light));
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* ---------- Animations ---------- */
+.fade-in,
+.slide-up,
+.zoom-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible,
+.slide-up.visible,
+.zoom-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.zoom-in {
+  transform: scale(0.8);
+}
+
+.zoom-in.visible {
+  transform: scale(1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background: var(--dark);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .service-box {
+    width: 90%;
+  }
+
+  .portfolio-item {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 80px 15px;
+  }
+
+  .btn {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+}
